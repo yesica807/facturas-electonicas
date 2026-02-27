@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factura Electrónica</title>
+    <link rel="stylesheet" href="Estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+</head>
+<body>
+
+<div class="container letter-size">
+    <div class="top">
+        <div class="logos">
+            <img src="./Imagenes/Logo1 (2).jpeg" class="logo-small">
+            <img src="./Imagenes/Logo2.jpeg" class="logo-small">
+        </div>
+
+        <div class="empresa">
+            <h2>TERMINALES DE TRANSPORTE DE MEDELLÍN S.A.</h2>
+            <p><strong>NIT:	{{SuscDocumento}}</strong></p>
+            <p>Persona Jurídica</p>
+            <p>Somos Agentes retenedores del Impuesto a las Ventas - Somos Entidades de Economía mixta art E.T,437-2 - IVA Somos responsables del IVA</p>
+            <p>"Somos autorretenedores por INDUSTRIA Y COMERCIO DEL MUNICIPIO DE MEDELLIN Según resol. No44390 del 10 diciembre de 2019"</p>
+            <p>Somos autorretenedores por INDUSTRIA Y COMERCIO DEL MUNICIPIO DE BELLO Según resol. No 202400013789 de diciembre 09 de 2024</p>
+            <p><strong>Código CIIU 5221</strong></p>
+            <p>COLOMBIA, ANTIOQUIA, MEDELLÍN | CRA 64C 78 580 LOCAL 265N</p>
+            <p>facturacionemitida@terminalesmedellin.com | Tel: 4448020</p>
+        </div>
+
+        <div class="factura-box">
+            <div class="titulo">FACTURA ELECTRÓNICA DE VENTA</div>
+            <div class="numero">{{DoceConsecutivo}}</div>
+           <div class="qr-container" style="text-align: center; margin: 15px 0;">
+    <img src="{{CodigoQR}}" alt="QR Validación DIAN" style="width: 140px; height: 140px;">
+    
+    <p style="color: #d9534f; font-weight: bold; font-size: 18px;">
+        {{DocePrefijo}}-{{DoceConsecutivo}}
+    </p>
+</div>
+        </div>
+    </div>
+
+    <div class="fila-cliente">
+        <div class="bloque-izquierdo">
+         <p><strong>ADQUIRIENTE:</strong> {{DoeaRazonSocial}}</p>
+    <p><strong>DOCUMENTO DE IDENTIFICACIÓN:</strong> {{DoeaDocumento}}</p>
+    <p><strong>DIRECCIÓN:</strong> {{DoeaDireccion}}</p>
+    <p><strong>CORREO ELECTRÓNICO:</strong> {{DoeaCorreo}}</p>
+    <p><strong>NÚMERO TELEFÓNICO:</strong> {{DoeaTelefono}}</p>
+        </div>
+
+       <table class="tabla-fechas">
+    <tr>
+        <td>
+            <strong>FECHA EMISIÓN</strong><br>
+            {{DoceFecha}} </td>
+        <td>
+            <strong>FECHA VENCIMIENTO</strong><br>
+            {{DoepFechaVencimiento}} </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <strong>FORMA DE PAGO:</strong> 
+            {{ForpCodigo}} </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <strong>MEDIO DE PAGO:</strong> 
+            {{DempCodigo}} </td>
+    </tr>
+</table>
+    </div>
+
+    <table class="tabla-principal">
+        <colgroup>
+            <col style="width:5%">
+            <col style="width:40%">
+            <col style="width:6%">
+            <col style="width:15%">
+            <col style="width:17%">
+            <col style="width:17%">
+        </colgroup>
+
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>DESCRIPCIÓN</th>
+                <th>CTD.</th>
+                <th>VALOR<br>UNITARIO</th>
+                <th>IVA</th>
+                <th>SUBTOTAL</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>{{IdI <br> tem}}</td>
+                <td class="text-left">{{Descripcion}}</td>
+                <td>{{Can<br>tidad}}</td>
+                <td>{{ValorUnitario}}</td>
+                <td>{{ValorIva}}</td>
+                <td>{{Subtotal}}</td>
+            </tr>
+
+            <tr>
+                <td>{{IdI <br> tem}}</td>
+                <td class="text-left">{{Descripcion}}</td>
+                <td>{{Can<br>tidad}}</td>
+                <td>{{ValorUnitario}}</td>
+                <td>{{ValorIva}}</td>
+                <td>{{Subtotal}}</td>
+            </tr>
+
+            <tr>
+                <td>{{IdI <br> tem}}</td>
+                <td class="text-left">{{Descripcion}}</td>
+                <td>{{Can<br>tidad}}</td>
+                <td>{{ValorUnitario}}</td>
+                <td>{{ValorIva}}</td>
+                <td>{{Subtotal}}</td>
+            </tr>
+
+            <!-- BLOQUE INFERIOR UNIFICADO -->
+            <tr>
+                <td colspan="3" class="info-extra">
+                   <strong>CAJA:</strong> {{PlacaCaja}} &nbsp;&nbsp; <strong>TURNO:</strong> {{Cajero}}<br><br>
+            Autorización numeración Facturación DIAN número {{RefvNumero}} 
+            desde {{RefvConsecutivoDesde}} hasta {{RefvConsecutivoHasta}}, 
+            vigente hasta el {{RefvVigenciaHasta}}
+                </td>
+
+                <td colspan="3" class="totales-box">
+
+                   <div class="fila-total">
+                <span>Subtotal (=)</span>
+                <span>{{DoetSubtotal}}</span> </div>
+
+            <div class="fila-total">
+                <span>Total IVA (+)</span>
+                <span>{{DoetTotalImpuestos}}</span> </div>
+
+            <div class="fila-total total-final">
+                <span>Valor Total</span>
+                <span>{{DoetTotalDocumento}}</span> </div>
+
+            <div class="linea-interna"></div>
+
+            <div class="total-letras-interno">
+                {{DoetTotalDocumento_Letras}}
+                    </div>
+
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <table class="tabla-resumen">
+        <tr>
+        <td>Cuentas vencidas</td>
+        <td>{{DoetTotalAnticipos}}</td> </tr>
+    <tr>
+        <td>Intereses de mora</td>
+        <td>{{DoetTotalCargos}}</td> </tr>
+    <tr>
+        <td class="bold">Total a pagar:</td>
+        <td class="bold">{{DoetTotalDocumento}}</td> </tr>
+    </table>
+
+    <div class="pie-factura">
+      <p><strong>TOTAL EN LETRAS:</strong> {{DoetTotalDocumento_Letras}}</p>
+    
+    <p><strong>CUFE:</strong> {{Cufe}}</p>
+    
+    <p><strong>FECHA DE VALIDACIÓN DIAN:</strong> {{DoecFechaValidacion}}</p>
+    
+    <div class="bancos">
+        Favor Consignar en los Siguientes Bancos:<br>
+        Bancolombia – Ahorros: 36600002862 | Davivienda – Corriente: 039269999817
+    </div>
+        </div>
+        <div class="seccion-barcode" style="text-align: center; margin-top: 20px;">
+    <img src="{{CodigoBarras}}" alt="Código de Barras Factura" style="width: 100%; max-width: 400px; height: auto;">
+    
+    <p style="font-size: 12px; margin-top: 5px;">{{CodigoBarras}}</p> 
+</div>
+    </div>
+</div>
+
+<script>
+    window.onload = function() {
+        JsBarcode("#barcode", "7709998001234-FTTM20361", {
+            format: "CODE128", width: 2, height: 50, displayValue: true
+        });
+    };
+</script>
+
+</body>
+</html>

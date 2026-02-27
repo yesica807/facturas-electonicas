@@ -1,0 +1,244 @@
+body {
+    background: #f0f2f5;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 10px;
+}
+
+/* CONTENEDOR TAMAÑO CARTA FIJO */
+.container.letter-size {
+    width: 794px;
+    height: 1123px; /* Altura fija para que no se "estire" la hoja */
+    background: white;
+    margin: 0 auto;
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+    overflow: hidden; /* Evita que el contenido se salga de la hoja */
+    display: flex;
+    flex-direction: column;
+}
+
+/* CABECERA GRID - EVITA QUE EL TEXTO MUEVA LOS LOGOS O EL QR */
+.top {
+    display: grid;
+    grid-template-columns: 140px 1fr 210px; 
+    align-items: start; /* Alinea al tope para ganar espacio */
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.logos { display: flex; flex-direction: row; gap: 5px; }
+.logo-small { height: 35px; width: auto; object-fit: contain; }
+
+.empresa {
+    text-align: center;
+}
+
+.empresa h2 { font-size: 13px; margin: 0 0 3px 0; color: #111; }
+.empresa p { font-size: 8.5px; margin: 1px 0; color: #444; line-height: 1.2; }
+
+.factura-box {
+    border: 1px solid #ccc;
+    width: 210px;
+    text-align: center;
+    justify-self: end;
+}
+
+.factura-box .titulo { background: #f8f9fa; font-size: 9px; padding: 4px; border-bottom: 1px solid #ccc; }
+.factura-box .numero { color: #e63946; font-weight: bold; font-size: 15px; padding: 5px; }
+.qr-img { width: 80px; padding: 4px; }
+
+/* CUERPO DE LA FACTURA */
+.fila-cliente {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.bloque-izquierdo { width: 55%; font-size: 11px; }
+.bloque-izquierdo p { margin: 2px 0; }
+
+.tabla-fechas { width: 40%; border-collapse: collapse; font-size: 10px; }
+.tabla-fechas td { border: 1px solid #ddd; padding: 4px; text-align: center; }
+
+.tabla-principal { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+.tabla-principal th { background: #4361ee; color: white; padding: 6px; font-size: 10px; }
+.tabla-principal td { border: 1px solid #ddd; padding: 5px; font-size: 9.5px; text-align: center; }
+
+.legal-text { text-align: left !important; font-size: 8.5px !important; color: #666; }
+.totales { text-align: right !important; font-size: 11px; }
+
+.tabla-resumen { width: 280px; border-collapse: collapse; margin-bottom: 15px; }
+.tabla-resumen td { border: 1px solid #333; padding: 4px 10px; font-size: 11px; }
+.bold { font-weight: bold; }
+
+/* PIE DE PÁGINA */
+.pie-factura { 
+    margin-top: 10px; /* Reducimos el espacio de arriba */
+    font-size: 9px;   /* Letra un punto más pequeña */
+    border-top: 1px solid #eee; 
+    padding-top: 5px; /* Menos relleno interno */
+}
+
+/* BUSCA ESTO Y CÁMBIALO */
+.bancos { 
+    font-size: 9.5px; /* Letra un poco más compacta */
+    margin-top: 3px;  /* Pegamos más el texto */
+    line-height: 1.2;
+}
+
+/* BUSCA ESTO Y CÁMBIALO */
+#barcode { 
+    width: 280px; /* Hacemos el código un poco más angosto */
+    height: auto; 
+}
+   
+@media print {
+    body { background: none; padding: 0; }
+    .container { box-shadow: none; margin: 0; }
+}
+/* PIE DE PÁGINA - Línea eliminada */
+.pie-factura { 
+    margin-top: 10px; 
+    font-size: 9px;   
+    border-top: none; /* Se cambió de 1px solid a none */
+    padding-top: 5px; 
+}
+
+/* CÓDIGO DE BARRAS - Centrado */
+#barcode { 
+    display: block;   /* Necesario para centrar */
+   margin: 30px auto 0 auto; /* Centra horizontalmente */
+    width: 280px; 
+    height: auto; 
+}
+#barcode { 
+    display: block;   
+    margin: 40px auto 10px auto; /* 40px de espacio arriba para que "respire" */
+    width: 280px; 
+    height: auto; 
+} 
+ 
+.tabla-principal {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    table-layout: fixed; /* CLAVE para que quede igual */
+}
+
+.tabla-principal th {
+    background: linear-gradient(to right, #4c5bd4, #5f6df0);
+    color: white;
+    padding: 8px 5px;
+    border: 1px solid #999;
+    text-align: center;
+}
+
+.tabla-principal td {
+    border: 1px solid #999;
+    padding: 6px 5px;
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.info-extra {
+    text-align: left;
+    font-size: 11px;
+    vertical-align: top;
+}
+
+.totales-box {
+    background: #f3f3f3;
+    vertical-align: top;
+    padding: 8px;
+}
+
+.fila-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+}
+
+.total-final {
+    font-weight: bold;
+}
+
+.total-letras {
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+}
+.linea-interna {
+    border-top: 1px solid #999;
+    margin: 6px 0;
+}
+
+.total-letras-interno {
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    padding-top: 4px;
+}
+
+/* Línea vertical entre texto y valor en totales */
+.fila-total {
+    display: grid;
+    grid-template-columns: 1fr 1px auto;
+    align-items: center;
+    column-gap: 8px;
+}
+
+.fila-total::after {
+    content: "";
+    width: 1px;
+    height: 100%;
+    background: #666;
+    grid-column: 2;
+}
+
+.fila-total span:last-child {
+    grid-column: 3;
+}
+
+/* Asegura que la tabla no tenga espacios entre celdas */
+.tabla-principal {
+    border-collapse: collapse !important;
+}
+
+/* El texto de la DIAN centrado verticalmente como pediste */
+.legal-text {
+    vertical-align: middle !important;
+    text-align: left !important;
+    padding: 10px !important;
+    font-size: 8.5px !important;
+    border: 1px solid #ddd !important;
+}
+
+/* Nombres de totales (Subtotal, IVA, etc) */
+.col-nombres-totales {
+    text-align: center !important;
+    font-weight: bold;
+    border: 1px solid #ddd !important;
+    border-right: none !important; /* Quitamos el borde derecho para que no se duplique la línea */
+}
+
+/* Valores de totales - AQUÍ SE CREA LA LÍNEA VERTICAL */
+.col-valores-totales {
+    text-align: right !important;
+    padding-right: 10px !important;
+    border: 1px solid #ddd !important;
+    border-left: 1px solid #ddd !important; /* Esta es la línea vertical continua que te falta */
+}
+
+/* Cuadro de texto en letras */
+.cuadro-letras {
+    border: 1px solid #ddd !important;
+    text-align: center !important;
+    font-weight: bold;
+    padding: 8px !important;
+    font-size: 8.5px;
+}
